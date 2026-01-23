@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AUTONOMI-X Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <h1>AUTONOMI-X</h1>
+    <p>An AI Staff, Not an Assistant</p>
+  </header>
+
+  <!-- GOAL SETTING -->
+  <section class="card">
+    <h2>1. Owner Goal</h2>
+<label for="goal">Business Goal</label>
+<select id="goal">
+  <option value="profit">Maximize Profit</option>
+  <option value="growth">Grow Revenue</option>
+  <option value="risk">Reduce Risk</option>
+</select>
+
+    <button onclick="runAI()">Run AUTONOMI-X</button>
+  </section>
+
+  <!-- AI DECISIONS -->
+  <section class="card hidden" id="decisions">
+    <h2>2. AI Decisions</h2>
+    <ul id="decisionList"></ul>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="card hidden" id="actions">
+    <h2>3. Actions Executed</h2>
+    <ul id="actionList"></ul>
+  </section>
+
+  <!-- METRICS -->
+  <section class="card hidden" id="metrics">
+    <h2>4. Business Metrics</h2>
+    <p>Revenue: $<span id="revenue">10000</span></p>
+    <p>Inventory Units: <span id="inventory">500</span></p>
+    <p>Risk Level: <span id="risk">Medium</span></p>
+  </section>
+
+  <!-- LEARNING -->
+  <section class="card hidden" id="learning">
+    <h2>5. Learning Logged</h2>
+    <p id="learningText"></p>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
