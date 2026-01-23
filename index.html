@@ -1,61 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>AUTONOMI-X Demo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<title>AUTONOMI-X – Agentic AI Staff</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+  }
+
+  nav {
+    background: #111827;
+    padding: 15px;
+    display: flex;
+    gap: 20px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .page {
+    display: none;
+    padding: 30px;
+  }
+
+  .active {
+    display: block;
+  }
+
+  h1, h2 {
+    color: #111827;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  input, select {
+    width: 300px;
+    padding: 8px;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #1e40af;
+  }
+
+  .log {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+
+  .agent {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 6px solid #2563eb;
+  }
+</style>
 </head>
+
 <body>
 
-<div class="app">
+<!-- NAVIGATION -->
+<nav>
+  <a onclick="showPage('dashboard')">Dashboard</a>
+  <a onclick="showPage('goals')">Goals</a>
+  <a onclick="showPage('agents')">Agents</a>
+  <a onclick="showPage('run')">Run AI</a>
+  <a onclick="showPage('logs')">Logs</a>
+</nav>
 
-  <header>
-    <h1>AUTONOMI-X</h1>
-    <p>An AI Staff, Not an Assistant</p>
-  </header>
+<!-- DASHBOARD -->
+<div id="dashboard" class="page active">
+  <h1>AUTONOMI-X Control Center</h1>
 
-  <!-- GOAL SETTING -->
-  <section class="card">
-    <h2>1. Owner Goal</h2>
-<label for="goal">Business Goal</label>
-<select id="goal">
-  <option value="profit">Maximize Profit</option>
-  <option value="growth">Grow Revenue</option>
-  <option value="risk">Reduce Risk</option>
-</select>
-
-    <button onclick="runAI()">Run AUTONOMI-X</button>
-  </section>
-
-  <!-- AI DECISIONS -->
-  <section class="card hidden" id="decisions">
-    <h2>2. AI Decisions</h2>
-    <ul id="decisionList"></ul>
-  </section>
-
-  <!-- ACTIONS -->
-  <section class="card hidden" id="actions">
-    <h2>3. Actions Executed</h2>
-    <ul id="actionList"></ul>
-  </section>
-
-  <!-- METRICS -->
-  <section class="card hidden" id="metrics">
-    <h2>4. Business Metrics</h2>
-    <p>Revenue: $<span id="revenue">10000</span></p>
-    <p>Inventory Units: <span id="inventory">500</span></p>
-    <p>Risk Level: <span id="risk">Medium</span></p>
-  </section>
-
-  <!-- LEARNING -->
-  <section class="card hidden" id="learning">
-    <h2>5. Learning Logged</h2>
-    <p id="learningText"></p>
-  </section>
-
+  <div class="grid">
+    <div class="card">
+      <h3>Monthly Profit</h3>
+      <p>₹42,300 / ₹50,000</p>
+    </div>
+    <div class="card">
+      <h3>Growth Rate</h3>
+      <p>+12.8% MoM</p>
+    </div>
+    <div class="card">
+      <h3>Risk Status</h3>
+      <p>🟢 Stable</p>
+    </div>
+    <div class="card">
+      <h3>Inventory Health</h3>
+      <p>Healthy</p>
+    </div>
+    <div class="card">
+      <h3>Marketing</h3>
+      <p>2 campaigns scaling</p>
+    </div>
+    <div class="card">
+      <h3>Human Involvement</h3>
+      <p>None required</p>
+    </div>
+  </div>
 </div>
 
-<script src="app.js"></script>
+<!-- GOALS -->
+<div id="goals" class="page">
+  <h2>Owner Business Goals</h2>
+
+  <label>Monthly Profit Target</label><br>
+  <input type="number" value="50000"><br>
+
+  <label>Growth Rate</label><br>
+  <input type="text" value="15% MoM"><br>
+
+  <label>Marketing Budget</label><br>
+  <input type="number" value="10000"><br>
+
+  <label>Risk Tolerance</label><br>
+  <select>
+    <option>Low</option>
+    <option selected>Medium</option>
+    <option>High</option>
+  </select>
+
+  <p><b>Status:</b> Goals accepted. Executive Brain re-planning strategy.</p>
+</div>
+
+<!-- AGENTS -->
+<div id="agents" class="page">
+  <h2>Autonomous AI Agents</h2>
+
+  <div class="agent">
+    <h3>🧠 Executive Brain</h3>
+    <p>Status: Active</p>
+    <p>Current Focus: Profit optimization</p>
+  </div>
+
+  <div class="agent">
+    <h3>📦 Inventory Agent</h3>
+    <p>Status: Monitoring stock</p>
+    <p>Decision: Restock Product A in 3 days</p>
+  </div>
+
+  <div class="agent">
+    <h3>💰 Pricing Agent</h3>
+    <p>Status: Running price tests</p>
+    <p>Decision: +5% price on high-demand items</p>
+  </div>
+
+  <div class="agent">
+    <h3>📢 Marketing Agent</h3>
+    <p>Status: Optimizing ads</p>
+    <p>Decision: Kill low ROI campaign</p>
+  </div>
+
+  <div class="agent">
+    <h3>🤝 Customer Agent</h3>
+    <p>Status: Handling tickets</p>
+    <p>Decision: Refund issued to prevent churn</p>
+  </div>
+
+  <div class="agent">
+    <h3>🛡️ Risk Agent</h3>
+    <p>Status: Stable</p>
+    <p>Decision: No anomalies detected</p>
+  </div>
+</div>
+
+<!-- RUN AI -->
+<div id="run" class="page">
+  <h2>Autonomous Execution</h2>
+  <button onclick="runAI()">Run AI Decision Cycle</button>
+
+  <div id="runLog" class="log" style="display:none;"></div>
+</div>
+
+<!-- LOGS -->
+<div id="logs" class="page">
+  <h2>Decision History</h2>
+
+  <div class="log">
+    [10:02] Inventory Agent restocked Product A<br>
+    [10:04] Pricing Agent increased price by 5%<br>
+    [10:06] Marketing Agent paused low ROI ads<br>
+    [10:07] Customer Agent issued refund<br>
+    [10:08] Risk Agent confirmed stability
+  </div>
+</div>
+
+<script>
+function showPage(pageId) {
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+function runAI() {
+  const log = document.getElementById("runLog");
+  log.style.display = "block";
+  log.innerHTML = `
+    ✔ Executive Brain re-prioritized objectives<br>
+    ✔ Inventory restocked based on forecast<br>
+    ✔ Prices optimized for elasticity<br>
+    ✔ Ads reallocated to high ROI channels<br>
+    ✔ Refund issued to prevent churn<br>
+    ✔ Risk level remains stable<br><br>
+    <b>AI COMPLETED ONE FULL AUTONOMOUS CYCLE</b>
+  `;
+}
+</script>
+
 </body>
 </html>
